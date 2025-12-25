@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Prayer Time Reminder",
+  "version": "1.0.0",
+  "description": "Lightweight prayer time reminders for your work day",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "geolocation"
+  ],
+  "background": {
+    "service_worker": "dist/background/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "dist/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "dist/options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+

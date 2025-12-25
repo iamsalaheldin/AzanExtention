@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Time Reminder - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prayer Time Settings</h1>
+      <p class="subtitle">Configure your location and notification preferences</p>
+    </header>
+
+    <form id="settingsForm">
+      <!-- Location Section -->
+      <section class="settings-section">
+        <h2>Location</h2>
+        
+        <div class="form-group">
+          <label for="locationMethod">Location Method</label>
+          <select id="locationMethod" name="locationMethod">
+            <option value="city">Select City</option>
+            <option value="geolocation">Auto-detect (Geolocation)</option>
+            <option value="manual">Manual Coordinates</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="cityGroup">
+          <label for="citySelect">City</label>
+          <select id="citySelect" name="citySelect">
+            <option value="">Select a city...</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="coordinatesGroup" style="display: none;">
+          <label for="latitude">Latitude</label>
+          <input type="number" id="latitude" name="latitude" step="any" min="-90" max="90" placeholder="e.g., 30.0444">
+          
+          <label for="longitude">Longitude</label>
+          <input type="number" id="longitude" name="longitude" step="any" min="-180" max="180" placeholder="e.g., 31.2357">
+        </div>
+
+        <button type="button" id="detectLocationBtn" class="btn-secondary" style="display: none;">
+          Detect My Location
+        </button>
+      </section>
+
+      <!-- Calculation Section -->
+      <section class="settings-section">
+        <h2>Calculation Method</h2>
+        
+        <div class="form-group">
+          <label for="calculationMethod">Method</label>
+          <select id="calculationMethod" name="calculationMethod">
+            <option value="egyptian">Egyptian (EGAS) - Default</option>
+          </select>
+          <small>Egyptian General Authority of Survey method</small>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="daylightSavingTime" name="daylightSavingTime">
+            <span>Enable Daylight Saving Time</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Notifications Section -->
+      <section class="settings-section">
+        <h2>Notifications</h2>
+        
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="notificationsEnabled" name="notificationsEnabled">
+            <span>Enable Prayer Notifications</span>
+          </label>
+        </div>
+
+        <div id="prayerSettings" style="display: none;">
+          <h3>Individual Prayer Settings</h3>
+          
+          <div class="prayer-setting" data-prayer="fajr">
+            <div class="prayer-header">
+              <label>
+                <input type="checkbox" class="prayer-enabled" data-prayer="fajr">
+                <span>Fajr</span>
+              </label>
+            </div>
+            <div class="reminder-setting">
+              <label>Reminder (minutes before)</label>
+              <input type="number" class="reminder-minutes" data-prayer="fajr" min="0" max="60" placeholder="0">
+            </div>
+          </div>
+
+          <div class="prayer-setting" data-prayer="dhuhr">
+            <div class="prayer-header">
+              <label>
+                <input type="checkbox" class="prayer-enabled" data-prayer="dhuhr">
+                <span>Dhuhr</span>
+              </label>
+            </div>
+            <div class="reminder-setting">
+              <label>Reminder (minutes before)</label>
+              <input type="number" class="reminder-minutes" data-prayer="dhuhr" min="0" max="60" placeholder="0">
+            </div>
+          </div>
+
+          <div class="prayer-setting" data-prayer="asr">
+            <div class="prayer-header">
+              <label>
+                <input type="checkbox" class="prayer-enabled" data-prayer="asr">
+                <span>Asr</span>
+              </label>
+            </div>
+            <div class="reminder-setting">
+              <label>Reminder (minutes before)</label>
+              <input type="number" class="reminder-minutes" data-prayer="asr" min="0" max="60" placeholder="0">
+            </div>
+          </div>
+
+          <div class="prayer-setting" data-prayer="maghrib">
+            <div class="prayer-header">
+              <label>
+                <input type="checkbox" class="prayer-enabled" data-prayer="maghrib">
+                <span>Maghrib</span>
+              </label>
+            </div>
+            <div class="reminder-setting">
+              <label>Reminder (minutes before)</label>
+              <input type="number" class="reminder-minutes" data-prayer="maghrib" min="0" max="60" placeholder="0">
+            </div>
+          </div>
+
+          <div class="prayer-setting" data-prayer="isha">
+            <div class="prayer-header">
+              <label>
+                <input type="checkbox" class="prayer-enabled" data-prayer="isha">
+                <span>Isha</span>
+              </label>
+            </div>
+            <div class="reminder-setting">
+              <label>Reminder (minutes before)</label>
+              <input type="number" class="reminder-minutes" data-prayer="isha" min="0" max="60" placeholder="0">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Save Settings</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Reset to Defaults</button>
+      </div>
+
+      <div id="statusMessage" class="status-message"></div>
+    </form>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
+

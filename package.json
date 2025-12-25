@@ -1,0 +1,23 @@
+{
+  "name": "azan-prayer-reminder",
+  "version": "1.0.0",
+  "description": "Lightweight Chrome Extension for prayer time reminders",
+  "scripts": {
+    "build": "tsc && node build.js",
+    "watch": "tsc --watch",
+    "clean": "rmdir /s /q dist 2>nul || true"
+  },
+  "keywords": [
+    "chrome-extension",
+    "prayer-times",
+    "azan",
+    "reminder"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "typescript": "^5.3.3"
+  }
+}
+

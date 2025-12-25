@@ -1,0 +1,159 @@
+/**
+ * Popup Styles
+ * Modern, minimal design suitable for work environments
+ */
+
+:root {
+  --primary-color: #2563eb;
+  --text-color: #1f2937;
+  --text-secondary: #6b7280;
+  --bg-color: #ffffff;
+  --border-color: #e5e7eb;
+  --highlight-color: #fef3c7;
+  --next-prayer-color: #2563eb;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  color: var(--text-color);
+  background: var(--bg-color);
+  width: 320px;
+  min-height: 400px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.location {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-bottom: 4px;
+}
+
+.date {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.notifications-toggle {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: #f9fafb;
+}
+
+.notifications-toggle label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.notifications-toggle input[type="checkbox"] {
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.notifications-toggle span {
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+.prayer-times {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.prayer-time-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+}
+
+.prayer-time-item:hover {
+  background-color: #f9fafb;
+}
+
+.prayer-time-item.next {
+  background-color: var(--highlight-color);
+  border-left: 3px solid var(--next-prayer-color);
+  font-weight: 500;
+}
+
+.prayer-name {
+  font-size: 14px;
+  color: var(--text-color);
+  text-transform: capitalize;
+}
+
+.prayer-time {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer-time-item.next .prayer-name,
+.prayer-time-item.next .prayer-time {
+  color: var(--next-prayer-color);
+}
+
+.loading,
+.error {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.error {
+  color: #dc2626;
+}
+
+footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  background: #f9fafb;
+}
+
+footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+

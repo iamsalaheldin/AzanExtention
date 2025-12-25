@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Times</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prayer Times</h1>
+      <div class="location" id="location">Loading...</div>
+      <div class="date" id="date"></div>
+    </header>
+
+    <div class="notifications-toggle">
+      <label>
+        <input type="checkbox" id="notificationsToggle">
+        <span>Enable Notifications</span>
+      </label>
+    </div>
+
+    <div class="prayer-times" id="prayerTimes">
+      <div class="loading">Loading prayer times...</div>
+    </div>
+
+    <footer>
+      <a href="#" id="settingsLink">Settings</a>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
+
